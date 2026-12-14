@@ -4,6 +4,7 @@ on:
   push:
     branches: ['assignment-05,06,07']
   pull_request:
+  workflow_dispatch:
 
 jobs:
   backend:
