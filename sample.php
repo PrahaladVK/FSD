@@ -1,47 +1,27 @@
 <?php
-$servername = "localhost";
-$username = "root";
-$password = "";   // default in XAMPP
-$dbname = "fullstackdev";
+require __DIR__ . '/db.php';
 
-// Create connection
-$conn = new mysqli($servername, $username, $password, $dbname);
+// Passwords are stored as hashes and are never shown.
+$result = $conn->query('SELECT ID, Name, Phone, Email FROM users_table ORDER BY ID');
 
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-// SQL query
-$sql = "SELECT ID, Name, Phone, Email, Password FROM users_table";
-$result = $conn->query($sql);
-
-echo "<h2>Users Table</h2>";
+echo '<h2>Users Table</h2>';
 
 if ($result->num_rows > 0) {
     echo "<table border='1' cellpadding='8'>";
-    echo "<tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Phone</th>
-            <th>Email</th>
-            <th>Password</th>
-          </tr>";
+    echo '<tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th></tr>';
 
-    while($row = $result->fetch_assoc()) {
-        echo "<tr>
-                <td>".$row["ID"]."</td>
-                <td>".$row["Name"]."</td>
-                <td>".$row["Phone"]."</td>
-                <td>".$row["Email"]."</td>
-                <td>".$row["Password"]."</td>
-              </tr>";
+    while ($row = $result->fetch_assoc()) {
+        echo '<tr>'
+            . '<td>' . e($row['ID']) . '</td>'
+            . '<td>' . e($row['Name']) . '</td>'
+            . '<td>' . e($row['Phone']) . '</td>'
+            . '<td>' . e($row['Email']) . '</td>'
+            . '</tr>';
     }
 
-    echo "</table>";
+    echo '</table>';
 } else {
-    echo "No records found";
+    echo 'No records found';
 }
 
 $conn->close();
-?>

@@ -1,39 +1,21 @@
 <?php
+require __DIR__ . '/db.php';
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "fullstackdev";
+$email = trim($_POST['email'] ?? '');
+$password = $_POST['password'] ?? '';
 
-// connect database
-$conn = new mysqli($servername, $username, $password, $dbname);
+// Look the user up by email only, then check the password against its hash.
+$stmt = $conn->prepare('SELECT Name, Password FROM users_table WHERE Email = ?');
+$stmt->bind_param('s', $email);
+$stmt->execute();
+$user = $stmt->get_result()->fetch_assoc();
 
-// check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
-
-$email = $_POST['email'];
-$password = $_POST['password'];
-
-// check user
-$sql = "SELECT * FROM users_table 
-        WHERE Email='$email' AND Password='$password'";
-
-$result = $conn->query($sql);
-
-if ($result->num_rows > 0) {
-
-    echo "<h2>Login Successful</h2>";
-
+if ($user && password_verify($password, $user['Password'])) {
+    echo '<h2>Login Successful</h2>';
+    echo '<p>Welcome, ' . e($user['Name']) . '.</p>';
     echo "<a href='sample.php'>View Users Table</a>";
-
 } else {
-
-    echo "Invalid Email or Password";
-
+    echo 'Invalid Email or Password';
 }
 
 $conn->close();
-
-?>

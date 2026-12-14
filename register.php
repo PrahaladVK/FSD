@@ -1,38 +1,29 @@
 <?php
+require __DIR__ . '/db.php';
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+$name = trim($_POST['username'] ?? '');
+$phone = trim($_POST['phone'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$password = $_POST['password'] ?? '';
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "fullstackdev";
-
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+if ($name === '' || $phone === '' || $email === '' || $password === '') {
+    exit('All fields are required. <a href="signup.html">Go back</a>');
 }
 
-$name = $_POST['username'];
-$phone = $_POST['phone'];
-$pass = $_POST['password'];
-$email = $_POST['email'];
+// Store a hash, never the password itself.
+$hash = password_hash($password, PASSWORD_DEFAULT);
 
-$sql = "INSERT INTO users_table (Name, Phone, Email, Password)
-VALUES ('$name', '$phone', '$email', '$pass')";
+$stmt = $conn->prepare('INSERT INTO users_table (Name, Phone, Email, Password) VALUES (?, ?, ?, ?)');
+$stmt->bind_param('ssss', $name, $phone, $email, $hash);
 
-if ($conn->query($sql) === TRUE) {
-
-    echo "<h2>Registration Successful</h2>";
+try {
+    $stmt->execute();
+    echo '<h2>Registration Successful</h2>';
     echo "<a href='login.html'>Go to Login</a>";
-
-} else {
-
-    echo "Error: " . $conn->error;
-
+} catch (mysqli_sql_exception $ex) {
+    // 1062: duplicate key, i.e. the email is already registered.
+    echo $ex->getCode() === 1062 ? 'That email is already registered.' : 'Registration failed.';
+    echo " <a href='signup.html'>Go back</a>";
 }
 
 $conn->close();
-
-?>
