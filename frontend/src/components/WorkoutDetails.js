@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useWorkoutsContext } from '../hooks/useWorkoutsContext';
-import formatDistanceToNow from 'date-fns/formatDistanceToNow';
+import { formatDistanceToNow } from 'date-fns';
 
 const WorkoutDetails = ({ workout }) => {
   const { dispatch } = useWorkoutsContext();
@@ -8,7 +8,6 @@ const WorkoutDetails = ({ workout }) => {
   const [deleteError, setDeleteError] = useState(null);
 
   const handleDelete = async () => {
-    // Optional confirmation (recommended for UX)
     if (!window.confirm(`Delete "${workout.title}"? This cannot be undone.`)) {
       return;
     }
@@ -49,9 +48,7 @@ const WorkoutDetails = ({ workout }) => {
           <strong>Reps: </strong>
           {workout.reps}
         </p>
-        <p className="timestamp">
-          {formatDistanceToNow(new Date(workout.createdAt), { addSuffix: true })}
-        </p>
+        <p className="timestamp">{formatDistanceToNow(new Date(workout.createdAt), { addSuffix: true })}</p>
       </div>
 
       <button
@@ -64,9 +61,7 @@ const WorkoutDetails = ({ workout }) => {
         {isDeleting ? 'hourglass_empty' : 'delete'}
       </button>
 
-      {deleteError && (
-        <div className="delete-error">{deleteError}</div>
-      )}
+      {deleteError && <div className="delete-error">{deleteError}</div>}
     </div>
   );
 };

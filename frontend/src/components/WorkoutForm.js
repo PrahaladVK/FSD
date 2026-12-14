@@ -55,8 +55,9 @@ const WorkoutForm = () => {
       <h3>Add a New Workout</h3>
 
       <div className="form-group">
-        <label>Exercise Title</label>
+        <label htmlFor="title">Exercise Title</label>
         <input
+          id="title"
           type="text"
           onChange={(e) => setTitle(e.target.value)}
           value={title}
@@ -67,8 +68,9 @@ const WorkoutForm = () => {
       </div>
 
       <div className="form-group">
-        <label>Load (in kg)</label>
+        <label htmlFor="load">Load (in kg)</label>
         <input
+          id="load"
           type="number"
           onChange={(e) => setLoad(e.target.value)}
           value={load}
@@ -80,14 +82,15 @@ const WorkoutForm = () => {
       </div>
 
       <div className="form-group">
-        <label>Reps</label>
+        <label htmlFor="reps">Reps</label>
         <input
+          id="reps"
           type="number"
           onChange={(e) => setReps(e.target.value)}
           value={reps}
           className={emptyFields.includes('reps') ? 'error' : ''}
           placeholder="e.g. 10"
-          min="0"
+          min="1"
           disabled={isSubmitting}
         />
       </div>
