@@ -10,11 +10,11 @@ function validateForm() {
     let password = document.getElementById("password").value;
     let confirmPassword = document.getElementById("confirmPassword").value;
     let message = document.getElementById("message");
+    message.style.color = "red";
 
     // Empty field validation
     if (username === "" || email === "" || phone === "" || password === "" || confirmPassword === "") {
         message.innerHTML = "All fields are required!";
-        message.style.color = "red";
         return false;
     }
 
@@ -40,7 +40,7 @@ function validateForm() {
     }
 
     // Email validation
-    let emailRegex = /^[a-zA-Z]+@[a-zA-Z]{3}\.[a-zA-Z]{2,3}$/;
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
     if (!emailRegex.test(email)) {
         message.innerHTML = "Invalid Email Address!";
         return false;
