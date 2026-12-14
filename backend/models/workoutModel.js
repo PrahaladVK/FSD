@@ -1,20 +1,13 @@
 const mongoose = require('mongoose');
 
-const Schema = mongoose.Schema;
-
-const workoutSchema = new Schema({
-  title: {
-    type: String,
-    required: true
+const workoutSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true, trim: true },
+    reps: { type: Number, required: true, min: 1 },
+    // Bodyweight exercises have no load, so 0 is allowed.
+    load: { type: Number, required: true, min: 0 },
   },
-  reps: {
-    type: Number,
-    required: true
-  },
-  load: {
-    type: Number,
-    required: true
-  }
-}, { timestamps: true });
+  { timestamps: true },
+);
 
 module.exports = mongoose.model('Workout', workoutSchema);

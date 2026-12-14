@@ -4,7 +4,7 @@ const {
   getWorkout,
   createWorkout,
   deleteWorkout,
-  updateWorkout
+  updateWorkout,
 } = require('../controllers/workoutController');
 
 const router = express.Router();
